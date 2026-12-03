@@ -47,9 +47,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .gate-card{width:min(560px,100%);text-align:center;animation:rise .9s var(--out) both}
 @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(8px)}}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em}
-.logo svg{width:28px;height:28px}
-.logo .orbit{transform-origin:16px 16px;animation:spin 9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.logo svg{width:30px;height:30px;overflow:visible}
 .logo em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .gate-card h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-.04em;margin:34px 0 16px}
 .gate-card h1 span{background:linear-gradient(100deg,var(--good),var(--brand2) 40%,var(--brand) 70%,var(--bad));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
@@ -298,6 +296,39 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
 </style>
 </head>
 <body data-phase="write">
+<!-- Logo mark: a planet with a tilted, slowly precessing ring. A moon with a
+     comet trail orbits along the ring, passing behind the planet on the far
+     side (back layer) and in front of it on the near side (front layer). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="lgPlanet" cx="34%" cy="30%" r="80%"><stop offset="0" stop-color="#f1edff"/><stop offset=".32" stop-color="#9d8bff"/><stop offset=".75" stop-color="#3a35c9"/><stop offset="1" stop-color="#141a5c"/></radialGradient>
+    <linearGradient id="lgRing" x1="2" y1="0" x2="30" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8f7bff"/><stop offset="1" stop-color="#35d6ff"/></linearGradient>
+    <clipPath id="lgFront" clipPathUnits="userSpaceOnUse"><rect x="-4" y="16" width="40" height="20"/></clipPath>
+    <filter id="lgGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="lgHalo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <symbol id="logoMark" viewBox="0 0 32 32" overflow="visible">
+      <!-- back half: dim ring, trail and moon (hidden behind the planet when crossing) -->
+      <g transform="rotate(-26 16 16)">
+        <animateTransform attributeName="transform" type="rotate" values="-34 16 16;-16 16 16;-34 16 16" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        <ellipse cx="16" cy="16" rx="14" ry="5" fill="none" stroke="url(#lgRing)" stroke-width="1.3" opacity=".35"/>
+        <path id="lgOrbit" d="M2 16A14 5 0 1 0 30 16A14 5 0 1 0 2 16" fill="none" stroke="#7fe6ff" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="24 76" opacity=".45"><animate attributeName="stroke-dashoffset" values="24;-76" dur="2.8s" repeatCount="indefinite"/></path>
+        <circle r="2.4" fill="#3dffa8" filter="url(#lgGlow)"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#lgOrbit"/></animateMotion></circle>
+      </g>
+      <!-- planet with breathing halo -->
+      <circle cx="16" cy="16" r="7" fill="#8f7bff" filter="url(#lgHalo)" opacity=".55"><animate attributeName="opacity" values=".35;.75;.35" dur="3.6s" repeatCount="indefinite"/></circle>
+      <circle cx="16" cy="16" r="6.3" fill="url(#lgPlanet)"/>
+      <!-- front half: bright ring arc, trail and moon in front of the planet -->
+      <g transform="rotate(-26 16 16)">
+        <animateTransform attributeName="transform" type="rotate" values="-34 16 16;-16 16 16;-34 16 16" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        <path d="M2 16A14 5 0 0 0 30 16" fill="none" stroke="url(#lgRing)" stroke-width="1.7" stroke-linecap="round"/>
+        <g clip-path="url(#lgFront)">
+          <path d="M2 16A14 5 0 1 0 30 16A14 5 0 1 0 2 16" fill="none" stroke="#bff6ff" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" values="24;-76" dur="2.8s" repeatCount="indefinite"/></path>
+          <circle r="2.4" fill="#3dffa8" filter="url(#lgGlow)"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#lgOrbit"/></animateMotion></circle>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 <div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
 <canvas id="fx"></canvas>
 
@@ -305,7 +336,7 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
 <section id="gate">
   <div class="gate-card">
     <div class="logo">
-      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="url(#lg)"/><g class="orbit"><ellipse cx="16" cy="16" rx="14" ry="6.5" stroke="url(#lg)" stroke-width="1.6" transform="rotate(-28 16 16)"/><circle cx="27.6" cy="9.8" r="2.4" fill="#3dffa8"/></g><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#8f7bff"/><stop offset="1" stop-color="#35d6ff"/></linearGradient></defs></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logoMark"/></svg>
       <span>Hube<em>Retro</em></span>
     </div>
     <h1 id="gateTitle">Retros your team will <span>actually enjoy.</span></h1>
@@ -324,7 +355,7 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
   <header>
     <div class="h-left">
       <div class="logo">
-        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="url(#lg2)"/><g class="orbit"><ellipse cx="16" cy="16" rx="14" ry="6.5" stroke="url(#lg2)" stroke-width="1.6" transform="rotate(-28 16 16)"/><circle cx="27.6" cy="9.8" r="2.4" fill="#3dffa8"/></g><defs><linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#8f7bff"/><stop offset="1" stop-color="#35d6ff"/></linearGradient></defs></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#logoMark"/></svg>
         <span class="hide-s">Hube<em>Retro</em></span>
       </div>
       <div class="net" id="net" data-s="wait"><i></i><span>Connecting</span></div>
