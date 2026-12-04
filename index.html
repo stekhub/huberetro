@@ -430,7 +430,7 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
 const PREFIX = 'huberetro-v1-';
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // Cloudflare relay address: set to your deployed Worker; local pages use `wrangler dev`.
-const RELAY_URL = LOCAL ? 'ws://127.0.0.1:8787' : 'wss://huberetro-relay.CHANGE-ME.workers.dev';
+const RELAY_URL = LOCAL ? 'ws://127.0.0.1:8787' : 'wss://huberetro-relay.stekhub.workers.dev';
 const RELAY_READY = !RELAY_URL.includes('CHANGE-ME');
 const PEERJS_SRC = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const MAX_VOTES = 3, MAX_LEN = 500, MAX_NAME = 50;
