@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{
   --bg:#06060c; --ink:#f3f2fb; --mute:#9a98b5; --faint:#5d5b78;
@@ -65,6 +64,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .cta[disabled]{opacity:.6;pointer-events:none}
 .gate-status{min-height:22px;margin-top:14px;font-size:14px;color:var(--mute)}
 .gate-status.err{color:var(--bad)}
+.via{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin:12px 0 0;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.via::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 7px);border-radius:15px;background:linear-gradient(120deg,rgba(143,123,255,.28),rgba(53,214,255,.16));border:1px solid rgba(143,123,255,.65);box-shadow:0 0 34px -8px var(--brand),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .5s var(--spring)}
+.via[data-v="relay"]::before{transform:translateX(calc(100% + 4px));background:linear-gradient(120deg,rgba(255,163,72,.26),rgba(255,200,87,.12));border-color:rgba(255,175,80,.7);box-shadow:0 0 34px -8px #ff9a3c,inset 0 1px 0 rgba(255,255,255,.14)}
+.via button{position:relative;z-index:1;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:15px;text-align:left;color:var(--mute);transition:color .3s}
+.via button i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);transition:background .4s,color .4s,transform .5s var(--spring)}
+.via button i svg{width:18px;height:18px}
+.via button b{display:block;font-size:14px}
+.via button small{display:block;font-size:12px;line-height:1.3;color:var(--faint);transition:color .3s}
+.via button[aria-checked="true"]{color:var(--ink)}
+.via button[aria-checked="true"] small{color:var(--mute)}
+.via button[data-via="webrtc"][aria-checked="true"] i{background:rgba(53,214,255,.18);color:var(--brand2);transform:rotate(-8deg) scale(1.08)}
+.via button[data-via="relay"][aria-checked="true"] i{background:rgba(255,170,70,.2);color:#ffb347;transform:translateY(-2px) scale(1.08)}
+.via button:disabled{opacity:.45;cursor:not-allowed}
+.via-chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 13px;border-radius:99px;font-size:13px;color:var(--mute);background:var(--glass);border:1px solid var(--line)}
+.via-chip i{width:7px;height:7px;border-radius:50%;background:var(--brand2);box-shadow:0 0 10px var(--brand2)}
+.via-chip[data-v="relay"] i{background:#ffb347;box-shadow:0 0 10px #ffb347}
+.via-chip b{color:var(--ink)}
 .steps3{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:34px}
 .steps3 span{font-size:13px;color:var(--mute);padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--glass)}
 .steps3 b{font-family:var(--mono);margin-right:6px}
@@ -340,11 +356,16 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
       <span>Hube<em>Retro</em></span>
     </div>
     <h1 id="gateTitle">Retros your team will <span>actually enjoy.</span></h1>
-    <p class="lead" id="gateLead">No server, no sign-up. Your board lives in the browser and syncs peer-to-peer.</p>
+    <p class="lead" id="gateLead">No sign-up. Your board lives in the browser and syncs peer-to-peer or through a Cloudflare relay.</p>
     <form class="gate-form" id="gateForm" autocomplete="off">
       <input id="nameInput" maxlength="50" placeholder="Your name" aria-label="Your name" required>
       <button class="cta" id="gateBtn" type="submit">Create retro</button>
     </form>
+    <div class="via" id="viaPick" role="radiogroup" aria-label="Connection type" hidden>
+      <button type="button" role="radio" data-via="webrtc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M7.4 10.8 16.6 7.2M7.4 13.2l9.2 3.6M19 8.6v6.8"/></svg></i><span><b>WebRTC</b><small>Browser to browser, no server</small></span></button>
+      <button type="button" role="radio" data-via="relay"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 10.5a4.25 4.25 0 0 1-1.5 8.5z"/><path d="m10 14 2-2 2 2"/></svg></i><span><b>Cloudflare</b><small id="relayNote">Relay over HTTPS · works behind firewalls</small></span></button>
+    </div>
+    <div class="via-chip" id="viaChip" hidden><i></i><span></span></div>
     <div class="gate-status" id="gateStatus" role="status"></div>
     <div class="steps3"><span><b>01</b>Collect notes</span><span><b>02</b>Vote on what matters</span><span><b>03</b>Decide actions</span></div>
   </div>
@@ -398,12 +419,20 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
 <script>
 'use strict';
 /* ════════════════════════════════════════════════════════════════
-   HubeRetro P2P — host-authoritative star over WebRTC (PeerJS).
-   The first person (no ?session=) is the host/admin and holds the
-   state; everyone else connects to the host's peer id and receives
-   a personalised view after every change.
+   HubeRetro — host-authoritative star. The first person (no ?session=)
+   is the host/admin and holds the state; everyone else connects to the
+   host and receives a personalised view after every change.
+   Two interchangeable transports, chosen on the create screen and
+   carried in the invite link as ?via=webrtc|relay:
+   • webrtc — PeerJS, browser to browser
+   • relay  — WebSocket through the Cloudflare Worker in worker/
    ════════════════════════════════════════════════════════════════ */
 const PREFIX = 'huberetro-v1-';
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+// Cloudflare relay address: set to your deployed Worker; local pages use `wrangler dev`.
+const RELAY_URL = LOCAL ? 'ws://127.0.0.1:8787' : 'wss://huberetro-relay.CHANGE-ME.workers.dev';
+const RELAY_READY = !RELAY_URL.includes('CHANGE-ME');
+const PEERJS_SRC = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
 const MAX_VOTES = 3, MAX_LEN = 500, MAX_NAME = 50;
 const TYPES = ['GOOD', 'BAD', 'ACTION'];
 const COLORS = { GOOD: '#3dffa8', BAD: '#ff5d7a', ACTION: '#ffc857' };
@@ -413,11 +442,25 @@ const rid = (n = 10) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b 
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
-let sid = new URLSearchParams(location.search).get('session');
+const params = new URLSearchParams(location.search);
+let sid = params.get('session');
+let via = params.get('via') === 'relay' ? 'relay' : 'webrtc';
 let role = null;            // 'host' | 'guest'
-let peer = null, conn = null;
+let peer = null, conn = null;   // webrtc
+let relay = null, relayTry = 0; // relay WebSocket
 let H = null;               // host: authoritative state
-const conns = new Map();    // host: userId -> DataConnection
+const conns = new Map();    // host: userId -> link {send, close, open}
+let peerLib = null;
+function loadPeer() {       // PeerJS is only fetched when WebRTC is used
+  if (window.Peer) return Promise.resolve();
+  return peerLib = peerLib || new Promise((ok, fail) => {
+    const s = document.createElement('script'); s.src = PEERJS_SRC; s.onload = ok;
+    s.onerror = () => { peerLib = null; s.remove(); fail(new Error('PeerJS blocked')); };
+    document.head.appendChild(s);
+  });
+}
+const backoff = () => Math.min(15000, 1000 * 2 ** relayTry++);
+setInterval(() => { if (relay && relay.readyState === 1) relay.send('{"t":"ping"}'); }, 25000); // keeps proxies from dropping idle sockets
 let view = null;            // what this browser renders
 let T = { session: null, voting: null };
 const cfg = { s: 10, v: 5 };
@@ -428,26 +471,55 @@ function hostStart(name, resume) {
   if (resume) H = resume;
   else {
     const id = rid();
-    H = { sid, me: id, phase: 'write', users: { [id]: { id, name, admin: true } }, order: [id], messages: [], session: { endsAt: 0, dur: 0 }, voting: { endsAt: 0, dur: 0 } };
+    H = { sid, via, key: rid(24), me: id, phase: 'write', users: { [id]: { id, name, admin: true } }, order: [id], messages: [], session: { endsAt: 0, dur: 0 }, voting: { endsAt: 0, dur: 0 } };
   }
+  via = H.via || 'webrtc'; H.key = H.key || rid(24);
   store.set('hr-role-' + sid, 'host');
   broadcast();
-  openHostPeer(0);
+  if (via === 'relay') openHostRelay();
+  else loadPeer().then(() => openHostPeer(0), () => setNet('lost', 'WebRTC library blocked'));
   setInterval(() => { if (H.phase === 'vote' && H.voting.endsAt && Date.now() >= H.voting.endsAt) dispatch(H.me, { t: 'endVoting' }); }, 250);
+}
+// transport-independent: a "link" is one participant connection with send/close/open
+function hostData(c, d) {
+  if (!d || typeof d !== 'object') return;
+  if (d.t === 'join') return hostJoin(c, d);
+  if (!c.userId) return;
+  const err = dispatch(c.userId, d);
+  if (err) c.send({ t: 'nope', msg: err });
+}
+function hostDrop(c) { if (c.userId && conns.get(c.userId) === c) { conns.delete(c.userId); broadcast(); } }
+function openHostRelay() {
+  setNet('wait', 'Going live');
+  const ws = relay = new WebSocket(RELAY_URL + '/room/' + sid), links = new Map();
+  const link = id => ({
+    id, open: true,
+    send(d) { if (this.open && ws.readyState === 1) ws.send(JSON.stringify({ t: 'to', to: id, d })); },
+    close() { if (!this.open) return; this.open = false; if (ws.readyState === 1) ws.send(JSON.stringify({ t: 'kick', to: id })); }
+  });
+  ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', role: 'host', key: H.key }));
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.t === 'ready') { relayTry = 0; setNet('live', 'Hosting · Cloudflare'); }
+    else if (m.t === 'msg') { let l = links.get(m.from); if (!l) links.set(m.from, l = link(m.from)); hostData(l, m.d); }
+    else if (m.t === 'left') { const l = links.get(m.from); if (l) { links.delete(m.from); l.open = false; hostDrop(l); } }
+  };
+  ws.onclose = e => {
+    if (relay !== ws) return;
+    links.forEach(l => { l.open = false; hostDrop(l); }); links.clear();
+    if (e.code === 4001) return setNet('lost', 'Hosting moved to another tab');
+    if (e.code === 4003) return setNet('lost', 'Another browser hosts this retro');
+    setNet('lost', 'Relay offline — retrying');
+    setTimeout(openHostRelay, backoff());
+  };
 }
 function openHostPeer(attempt) {
   setNet('wait', 'Going live');
   peer = new Peer(PREFIX + sid);
-  peer.on('open', () => setNet('live', 'Live · hosting'));
+  peer.on('open', () => setNet('live', 'Hosting · WebRTC'));
   peer.on('connection', c => {
-    c.on('data', d => {
-      if (!d || typeof d !== 'object') return;
-      if (d.t === 'join') return hostJoin(c, d);
-      if (!c.userId) return;
-      const err = dispatch(c.userId, d);
-      if (err) c.send({ t: 'nope', msg: err });
-    });
-    const drop = () => { if (c.userId && conns.get(c.userId) === c) { conns.delete(c.userId); broadcast(); } };
+    c.on('data', d => hostData(c, d));
+    const drop = () => hostDrop(c);
     c.on('close', drop); c.on('error', drop);
   });
   peer.on('disconnected', () => { setNet('wait', 'Reconnecting'); setTimeout(() => peer && !peer.destroyed && peer.reconnect(), 1500); });
@@ -531,11 +603,40 @@ function broadcast() {
 }
 
 /* ───────────────────────── guest logic ───────────────────────── */
-let join = null, retryT = 0, joined = false;
+let join = null, retryT = 0, joined = false, hostUp = false;
 function guestStart(name, userId) {
   role = 'guest'; join = { name, userId };
   gateStatus('Finding the retro…');
-  openGuestPeer();
+  if (via === 'relay') return openGuestRelay();
+  loadPeer().then(openGuestPeer, () => { gateStatus('Could not load the WebRTC library (unpkg.com) — it may be blocked on this network.', true); gateBusy(false); });
+}
+function guestData(d, hangUp) {
+  if (!d || typeof d !== 'object') return;
+  if (d.t === 'joined') { joined = true; join.userId = d.userId; store.set('hr-me-' + sid, { userId: d.userId, name: d.name }); setNet('live', via === 'relay' ? 'Live · Cloudflare' : 'Live · WebRTC'); }
+  else if (d.t === 'state') applyView(d.v);
+  else if (d.t === 'error') { hangUp(); gateStatus(d.msg, true); gateBusy(false); }
+  else if (d.t === 'nope') toast(d.msg, true);
+}
+function openGuestRelay() {
+  hostUp = false;
+  const ws = relay = new WebSocket(RELAY_URL + '/room/' + sid);
+  const sendJoin = () => { hostUp = true; ws.send(JSON.stringify({ t: 'join', name: join.name, userId: join.userId })); };
+  ws.onopen = () => ws.send(JSON.stringify({ t: 'hello', role: 'guest' }));
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.t === 'ready') { relayTry = 0; if (m.host) sendJoin(); else waiting('The host isn’t online yet — waiting…'); }
+    else if (m.t === 'host-up') sendJoin();
+    else if (m.t === 'host-down') { hostUp = false; waiting('The host went offline — waiting…'); }
+    else if (m.t === 'msg') guestData(m.d, () => { relay = null; ws.close(); });
+  };
+  ws.onclose = e => {
+    if (relay !== ws) return;
+    hostUp = false;
+    if (e.code === 4002) return setNet('lost', 'Opened in another tab');
+    if (e.code === 4429) { relay = null; gateStatus('This retro is full.', true); return gateBusy(false); }
+    waiting(joined ? 'Lost the relay — retrying…' : 'Can’t reach the Cloudflare relay — retrying…');
+    retry(openGuestRelay, backoff());
+  };
 }
 function openGuestPeer() {
   try { peer && peer.destroy(); } catch {}
@@ -556,17 +657,13 @@ function connectHost() {
   const c = conn = peer.connect(PREFIX + sid, { reliable: true, serialization: 'json' });
   const guard = setTimeout(() => { if (!c.open && conn === c) { try { c.close(); } catch {} retry(connectHost, 500); } }, 12000);
   c.on('open', () => { clearTimeout(guard); c.send({ t: 'join', name: join.name, userId: join.userId }); });
-  c.on('data', d => {
-    if (d.t === 'joined') { joined = true; join.userId = d.userId; store.set('hr-me-' + sid, { userId: d.userId, name: d.name }); setNet('live', 'Live'); }
-    else if (d.t === 'state') applyView(d.v);
-    else if (d.t === 'error') { conn = null; try { c.close(); } catch {} gateStatus(d.msg, true); gateBusy(false); }
-    else if (d.t === 'nope') toast(d.msg, true);
-  });
+  c.on('data', d => guestData(d, () => { conn = null; try { c.close(); } catch {} }));
   c.on('close', () => { clearTimeout(guard); if (conn !== c) return; waiting('Lost the host — retrying…'); retry(connectHost, 2000); });
 }
 function act(a) {
   if (role === 'host') { const err = dispatch(H.me, a); if (err) toast(err, true); return !err; }
-  if (conn && conn.open) { conn.send(a); return true; }
+  if (via === 'relay') { if (relay && relay.readyState === 1 && hostUp) { relay.send(JSON.stringify(a)); return true; } }
+  else if (conn && conn.open) { conn.send(a); return true; }
   toast('Reconnecting to the host…', true); return false;
 }
 
@@ -845,7 +942,18 @@ setInterval(tick, 200);
 
 /* ───────────────────────── gate, invite, misc ───────────────────────── */
 const baseUrl = () => location.href.split(/[?#]/)[0];
-const shareUrl = () => baseUrl() + '?session=' + encodeURIComponent(sid);
+const query = () => '?session=' + encodeURIComponent(sid) + '&via=' + via;
+const shareUrl = () => baseUrl() + query();
+function paintVia() {
+  const pick = $('#viaPick'); pick.dataset.v = via;
+  pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.via === via));
+}
+$('#viaPick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled || b.dataset.via === via) return;
+  via = b.dataset.via; paintVia(); gateStatus('');
+  try { localStorage.setItem('hr-via', via); } catch {}
+  const r = b.querySelector('i').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, via === 'relay' ? '#ffb347' : '#35d6ff', 16, 3.5);
+});
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); }
   catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
@@ -867,15 +975,20 @@ const paintMute = () => { muteBtn.innerHTML = muted ? ICON.off : ICON.on; muteBt
 muteBtn.addEventListener('click', () => { muted = !muted; localStorage.setItem('hr-mute', muted ? '1' : '0'); paintMute(); if (!muted) sfx.join(); });
 paintMute();
 
-$('#gateForm').addEventListener('submit', e => {
+const RELAY_MISSING = 'The Cloudflare relay isn’t configured for this page yet (RELAY_URL in index.html).';
+$('#gateForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('#nameInput').value.trim(); if (!name) return;
   try { localStorage.setItem('hr-name', name); } catch {}
-  if (typeof Peer === 'undefined') return gateStatus('Could not load the PeerJS library — check your internet connection.', true);
+  if (via === 'relay' && !RELAY_READY) return gateStatus(RELAY_MISSING, true);
   gateBusy(true);
   if (sid) return guestStart(name);
+  if (via === 'webrtc') {
+    try { await loadPeer(); }
+    catch { gateBusy(false); return gateStatus('Could not load the WebRTC library (unpkg.com) — try Cloudflare instead.', true); }
+  }
   sid = rid(12);
-  try { history.replaceState(null, '', '?session=' + sid); } catch {}
+  try { history.replaceState(null, '', query()); } catch {}
   hostStart(name);
   openInvite();
 });
@@ -883,14 +996,21 @@ $('#gateForm').addEventListener('submit', e => {
 (function boot() {
   buildCols();
   try { $('#nameInput').value = localStorage.getItem('hr-name') || ''; } catch {}
-  if (!sid) return $('#nameInput').focus();
-  if (typeof Peer === 'undefined') return gateStatus('Could not load the PeerJS library — check your internet connection.', true);
+  if (!RELAY_READY) { $('#viaPick [data-via="relay"]').disabled = true; $('#relayNote').textContent = 'Relay not deployed yet'; }
+  if (!sid) {
+    try { if (localStorage.getItem('hr-via') === 'relay' && RELAY_READY) via = 'relay'; } catch {}
+    $('#viaPick').hidden = false; paintVia();
+    return $('#nameInput').focus();
+  }
   // returning host (same tab reload) resumes with the saved board
   const saved = store.get('hr-role-' + sid) === 'host' && store.get('hr-host-' + sid);
   if (saved && saved.sid === sid) return hostStart(null, saved);
   $('#gateTitle').innerHTML = 'You’re invited to <span>a retro.</span>';
   $('#gateLead').textContent = 'Pick a name and jump onto the board with your team.';
   $('#gateBtn').textContent = 'Join retro';
+  const chip = $('#viaChip'); chip.hidden = false; chip.dataset.v = via;
+  chip.lastElementChild.innerHTML = via === 'relay' ? 'Connects via <b>Cloudflare relay</b>' : 'Connects via <b>WebRTC</b> (peer-to-peer)';
+  if (via === 'relay' && !RELAY_READY) return gateStatus(RELAY_MISSING, true);
   const me = store.get('hr-me-' + sid);
   if (me && me.userId) { $('#nameInput').value = me.name; gateBusy(true); guestStart(me.name, me.userId); }
   else $('#nameInput').focus();
