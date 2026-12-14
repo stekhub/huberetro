@@ -306,6 +306,63 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
   .hide-s{display:none}
   .dock{bottom:12px}.hint{max-width:46vw}
 }
+.via+.via{margin-top:8px}
+.via[data-v="basic"]::before{transform:translateX(calc(100% + 4px));background:linear-gradient(120deg,rgba(61,255,168,.2),rgba(53,214,255,.1));border-color:rgba(61,255,168,.6);box-shadow:0 0 34px -8px var(--good),inset 0 1px 0 rgba(255,255,255,.14)}
+.via button[data-ui="advanced"][aria-checked="true"] i{background:rgba(143,123,255,.22);color:#b9aaff;transform:rotate(12deg) scale(1.08)}
+.via button[data-ui="basic"][aria-checked="true"] i{background:rgba(61,255,168,.16);color:var(--good);transform:scale(1.08)}
+#fxBtn[aria-pressed="false"]{color:var(--faint)}
+
+/* ───────── basic layout ─────────
+   For weaker hardware: no blur, glow, particles or continuous animation.
+   Flat solid surfaces; the only motion left is short opacity/transform fades. */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes banner{0%{opacity:0;transform:translateY(-14px)}10%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+[data-ui="basic"] *,[data-ui="basic"] *::before,[data-ui="basic"] *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important;text-shadow:none!important}
+[data-ui="basic"] body{--s1:#11121d;--s2:#181a29;--s3:#1f2133;--edge:#272a42;background:#0a0b13}
+[data-ui="basic"] .blob,[data-ui="basic"] .aurora::before,[data-ui="basic"] .aurora::after,[data-ui="basic"] #fx{display:none}
+[data-ui="basic"] .aurora{background:radial-gradient(90vw 60vh at 10% -10%,color-mix(in srgb,var(--a1) 20%,transparent),transparent 70%),radial-gradient(80vw 60vh at 100% 110%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 70%)}
+/* surfaces */
+[data-ui="basic"] .gate-form,[data-ui="basic"] .via,[data-ui="basic"] .via-chip,[data-ui="basic"] .steps3 span,[data-ui="basic"] .stepper,[data-ui="basic"] .timer,[data-ui="basic"] .pips,[data-ui="basic"] .net,[data-ui="basic"] .icon-btn{background:var(--s1);border-color:var(--edge)}
+[data-ui="basic"] .icon-btn:hover{background:var(--s3);transform:none}
+[data-ui="basic"] .col{background:var(--s1);border-color:var(--edge);animation:fadeUp .3s ease-out both;animation-delay:0s;transition:none}
+[data-ui="basic"] .col::before{height:90px;background:linear-gradient(color-mix(in srgb,var(--c) 9%,transparent),transparent)}
+[data-ui="basic"] body[data-phase="done"] .col[data-type="ACTION"]{border-color:color-mix(in srgb,var(--action) 60%,transparent)}
+[data-ui="basic"] .composer{background:#0c0d16;border-color:var(--edge)}
+[data-ui="basic"] .composer:focus-within{border-color:var(--c)}
+[data-ui="basic"] .composer-wrap{transition:none}
+[data-ui="basic"] .card{background:var(--s2);border-color:var(--edge);transition:border-color .25s}
+[data-ui="basic"] .card::before{display:none}
+[data-ui="basic"] .card:hover{transform:none;border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+[data-ui="basic"] .card.enter{animation:fadeUp .3s ease-out both;border-color:var(--c)}
+[data-ui="basic"] .card.enter .sweep{display:none}
+[data-ui="basic"] .card.settle{border-color:var(--edge);transition:border-color 1.2s}
+[data-ui="basic"] .card.soft,[data-ui="basic"] .gate-card,[data-ui="basic"] #board,[data-ui="basic"] .banner-vote{animation:fadeUp .3s ease-out both}
+[data-ui="basic"] body[data-phase="done"] .card[data-rank="1"]{background:color-mix(in srgb,var(--action) 12%,var(--s2));border-color:rgba(255,200,87,.75)}
+[data-ui="basic"] .vote:not(.voted){background:#0c0d16;border-color:var(--edge)}
+[data-ui="basic"] .lock{background:rgba(10,11,19,.9);transition:opacity .3s,visibility 0s .3s}
+[data-ui="basic"] .lock svg,[data-ui="basic"] body[data-phase="done"] .lock svg,[data-ui="basic"] .empty svg{animation:none}
+[data-ui="basic"] .dock{background:var(--s2);border-color:var(--edge)}
+[data-ui="basic"] .btn:hover,[data-ui="basic"] .cta:hover{transform:none;filter:none}
+[data-ui="basic"] .modal{background:rgba(5,5,10,.82)}
+[data-ui="basic"] .sheet{background:var(--s2);border-color:var(--edge)}
+[data-ui="basic"] .toast{background:var(--s3);border-color:var(--edge)}
+[data-ui="basic"] .gate-form:focus-within{border-color:var(--brand)}
+/* continuous animations off */
+[data-ui="basic"] .gate-card h1 span{animation:none}
+[data-ui="basic"] .cta::after{display:none}
+[data-ui="basic"] .timer.urgent{animation:none}
+[data-ui="basic"] .timer.ignite{animation:fadeUp .3s ease-out}
+[data-ui="basic"] .timer.ignite::after{display:none}
+/* phase announcements become a compact banner instead of a full-screen title */
+[data-ui="basic"] .cinema{place-items:start center;padding-top:78px}
+[data-ui="basic"] .cinema.run{animation:banner 2.8s ease both}
+[data-ui="basic"] .cinema .veil,[data-ui="basic"] .cinema .band{display:none}
+[data-ui="basic"] .cinema .inner{padding:14px 28px 16px;border-radius:18px;background:var(--s3);border:1px solid var(--t2);max-width:min(560px,92vw)}
+[data-ui="basic"] .cinema .kick,[data-ui="basic"] .cinema .title,[data-ui="basic"] .cinema .sub{animation:none}
+[data-ui="basic"] .cinema .kick{font-size:11px;letter-spacing:.3em}
+[data-ui="basic"] .cinema .title{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:6px 0 4px;background:none;color:var(--ink)}
+[data-ui="basic"] .cinema .sub{font-size:14px;color:var(--mute)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -343,6 +400,11 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
         </g>
       </g>
     </symbol>
+    <symbol id="logoMarkStatic" viewBox="0 0 32 32" overflow="visible">
+      <ellipse cx="16" cy="16" rx="14" ry="5" fill="none" stroke="url(#lgRing)" stroke-width="1.3" opacity=".4" transform="rotate(-26 16 16)"/>
+      <circle cx="16" cy="16" r="6.3" fill="url(#lgPlanet)"/>
+      <g transform="rotate(-26 16 16)"><path d="M2 16A14 5 0 0 0 30 16" fill="none" stroke="url(#lgRing)" stroke-width="1.7" stroke-linecap="round"/><circle cx="25.5" cy="19.7" r="2.4" fill="#3dffa8"/></g>
+    </symbol>
   </defs>
 </svg>
 <div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
@@ -364,6 +426,10 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
     <div class="via" id="viaPick" role="radiogroup" aria-label="Connection type" hidden>
       <button type="button" role="radio" data-via="webrtc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M7.4 10.8 16.6 7.2M7.4 13.2l9.2 3.6M19 8.6v6.8"/></svg></i><span><b>WebRTC</b><small>Browser to browser, no server</small></span></button>
       <button type="button" role="radio" data-via="relay"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 10.5a4.25 4.25 0 0 1-1.5 8.5z"/><path d="m10 14 2-2 2 2"/></svg></i><span><b>Cloudflare</b><small id="relayNote">Relay over HTTPS · works behind firewalls</small></span></button>
+    </div>
+    <div class="via" id="uiPick" role="radiogroup" aria-label="Layout" hidden>
+      <button type="button" role="radio" data-ui="advanced"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i><span><b>Advanced</b><small>Full effects and animations</small></span></button>
+      <button type="button" role="radio" data-ui="basic"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span><b>Basic</b><small>Lightweight · smooth on older hardware</small></span></button>
     </div>
     <div class="via-chip" id="viaChip" hidden><i></i><span></span></div>
     <div class="gate-status" id="gateStatus" role="status"></div>
@@ -396,6 +462,7 @@ body[data-phase="done"] .card[data-rank="3"] .rank{background:linear-gradient(13
       <div class="pips" id="pips" hidden><span class="hide-s">Votes</span><i></i><i></i><i></i></div>
       <div class="avatars" id="avatars"></div>
       <button class="icon-btn" id="inviteBtn" title="Invite people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="hide-s">Invite</span></button>
+      <button class="icon-btn sq" id="fxBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
       <button class="icon-btn sq" id="muteBtn" title="Sound"></button>
     </div>
   </header>
@@ -445,6 +512,17 @@ const store = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } c
 const params = new URLSearchParams(location.search);
 let sid = params.get('session');
 let via = params.get('via') === 'relay' ? 'relay' : 'webrtc';
+// Layout: linkUi is the admin's choice (travels in the invite link as ?ui=basic|advanced);
+// ui is what this device shows — anyone can switch it for themselves in the header.
+let linkUi = params.get('ui') === 'basic' ? 'basic' : 'advanced';
+let ui = (sid && store.get('hr-ui-' + sid)) || linkUi;
+function applyUi() {
+  document.documentElement.dataset.ui = ui;
+  document.querySelectorAll('.logo use').forEach(u => u.setAttribute('href', ui === 'basic' ? '#logoMarkStatic' : '#logoMark'));
+  const b = $('#fxBtn'), on = ui !== 'basic';
+  b.setAttribute('aria-pressed', on); b.title = on ? 'Effects on — switch to basic layout' : 'Effects off — switch to advanced layout';
+}
+applyUi();
 let role = null;            // 'host' | 'guest'
 let peer = null, conn = null;   // webrtc
 let relay = null, relayTry = 0; // relay WebSocket
@@ -471,9 +549,10 @@ function hostStart(name, resume) {
   if (resume) H = resume;
   else {
     const id = rid();
-    H = { sid, via, key: rid(24), me: id, phase: 'write', users: { [id]: { id, name, admin: true } }, order: [id], messages: [], session: { endsAt: 0, dur: 0 }, voting: { endsAt: 0, dur: 0 } };
+    H = { sid, via, ui: linkUi, key: rid(24), me: id, phase: 'write', users: { [id]: { id, name, admin: true } }, order: [id], messages: [], session: { endsAt: 0, dur: 0 }, voting: { endsAt: 0, dur: 0 } };
   }
   via = H.via || 'webrtc'; H.key = H.key || rid(24);
+  linkUi = H.ui || 'advanced'; ui = store.get('hr-ui-' + sid) || linkUi; applyUi();
   store.set('hr-role-' + sid, 'host');
   broadcast();
   if (via === 'relay') openHostRelay();
@@ -672,12 +751,12 @@ const cv = $('#fx'), cx = cv.getContext('2d'); let P = [], raf = 0;
 function fit() { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
 addEventListener('resize', fit); fit();
 function burst(x, y, color, n = 20, power = 5) {
-  if (reduced) return;
+  if (reduced || ui === 'basic') return;
   for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = (0.3 + Math.random()) * power; P.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, g: .08, life: 1, dec: .015 + Math.random() * .025, r: 1.5 + Math.random() * 2.5, c: Math.random() < .25 ? '#fff' : color }); }
   kick();
 }
 function confetti() {
-  if (reduced) return;
+  if (reduced || ui === 'basic') return;
   const cols = ['#3dffa8', '#ff5d7a', '#ffc857', '#8f7bff', '#35d6ff', '#fff'];
   for (let side = 0; side < 2; side++) for (let i = 0; i < 110; i++) {
     const a = (side ? Math.PI * .68 : Math.PI * .32) + (Math.random() - .5) * .7, s = 9 + Math.random() * 14;
@@ -784,6 +863,7 @@ function buildCols() {
     ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; chars.hidden = ta.value.length < 400; chars.textContent = MAX_LEN - ta.value.length; });
   }
   main.addEventListener('pointermove', e => {
+    if (ui === 'basic') return;
     const card = e.target.closest('.card'); if (!card) return;
     const r = card.getBoundingClientRect(); card.style.setProperty('--mx', e.clientX - r.left + 'px'); card.style.setProperty('--my', e.clientY - r.top + 'px');
   });
@@ -838,7 +918,7 @@ function renderCols(first) {
         return;
       }
       const r1 = el.getBoundingClientRect(), dy = el._r.top - r1.top, dx = el._r.left - r1.left;
-      if (!reduced && (Math.abs(dy) > 1 || Math.abs(dx) > 1)) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: ranked ? 900 : 500, easing: 'cubic-bezier(.2,.9,.25,1)' });
+      if (!reduced && (Math.abs(dy) > 1 || Math.abs(dx) > 1)) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: ui === 'basic' ? 250 : ranked ? 900 : 500, easing: 'cubic-bezier(.2,.9,.25,1)' });
     });
     const c = counts[type];
     if (c.textContent !== String(ms.length)) { c.textContent = ms.length; if (!first) { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); } }
@@ -942,7 +1022,7 @@ setInterval(tick, 200);
 
 /* ───────────────────────── gate, invite, misc ───────────────────────── */
 const baseUrl = () => location.href.split(/[?#]/)[0];
-const query = () => '?session=' + encodeURIComponent(sid) + '&via=' + via;
+const query = () => '?session=' + encodeURIComponent(sid) + '&via=' + via + '&ui=' + linkUi;
 const shareUrl = () => baseUrl() + query();
 function paintVia() {
   const pick = $('#viaPick'); pick.dataset.v = via;
@@ -953,6 +1033,21 @@ $('#viaPick').addEventListener('click', e => {
   via = b.dataset.via; paintVia(); gateStatus('');
   try { localStorage.setItem('hr-via', via); } catch {}
   const r = b.querySelector('i').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, via === 'relay' ? '#ffb347' : '#35d6ff', 16, 3.5);
+});
+function paintUi() {
+  const pick = $('#uiPick'); pick.dataset.v = linkUi;
+  pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.ui === linkUi));
+}
+$('#uiPick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.ui === linkUi) return;
+  ui = linkUi = b.dataset.ui; paintUi(); applyUi();
+  try { localStorage.setItem('hr-ui', linkUi); } catch {}
+  const r = b.querySelector('i').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, '#b9aaff', 16, 3.5);
+});
+$('#fxBtn').addEventListener('click', () => {
+  ui = ui === 'basic' ? 'advanced' : 'basic'; applyUi();
+  if (sid) store.set('hr-ui-' + sid, ui);
+  toast(ui === 'basic' ? 'Basic layout — effects off on this device' : 'Advanced layout — effects on');
 });
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); }
@@ -999,7 +1094,10 @@ $('#gateForm').addEventListener('submit', async e => {
   if (!RELAY_READY) { $('#viaPick [data-via="relay"]').disabled = true; $('#relayNote').textContent = 'Relay not deployed yet'; }
   if (!sid) {
     try { if (localStorage.getItem('hr-via') === 'relay' && RELAY_READY) via = 'relay'; } catch {}
+    try { if (localStorage.getItem('hr-ui') === 'basic') ui = linkUi = 'basic'; } catch {}
+    applyUi();
     $('#viaPick').hidden = false; paintVia();
+    $('#uiPick').hidden = false; paintUi();
     return $('#nameInput').focus();
   }
   // returning host (same tab reload) resumes with the saved board
@@ -1009,7 +1107,7 @@ $('#gateForm').addEventListener('submit', async e => {
   $('#gateLead').textContent = 'Pick a name and jump onto the board with your team.';
   $('#gateBtn').textContent = 'Join retro';
   const chip = $('#viaChip'); chip.hidden = false; chip.dataset.v = via;
-  chip.lastElementChild.innerHTML = via === 'relay' ? 'Connects via <b>Cloudflare relay</b>' : 'Connects via <b>WebRTC</b> (peer-to-peer)';
+  chip.lastElementChild.innerHTML = (via === 'relay' ? 'Connects via <b>Cloudflare relay</b>' : 'Connects via <b>WebRTC</b> (peer-to-peer)') + (linkUi === 'basic' ? ' · <b>Basic</b> layout' : '');
   if (via === 'relay' && !RELAY_READY) return gateStatus(RELAY_MISSING, true);
   const me = store.get('hr-me-' + sid);
   if (me && me.userId) { $('#nameInput').value = me.name; gateBusy(true); guestStart(me.name, me.userId); }
