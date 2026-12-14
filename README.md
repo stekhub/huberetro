@@ -6,8 +6,8 @@ Scrum retrospectives in a single HTML file. No sign-up: the board lives in the a
 
 ## How it works
 
-1. **Create** — open the app without a link, enter your name and pick a connection type (see below). A new retro is created and you are its admin. Share the invite link that appears.
-2. **Join** — anyone who opens the invite link enters a name and lands on the board as a participant. The link says which connection type to use: `?session=<id>&via=webrtc|relay`.
+1. **Create** — open the app without a link, enter your name, and pick a connection type and a layout (see below). A new retro is created and you are its admin. Share the invite link that appears.
+2. **Join** — anyone who opens the invite link enters a name and lands on the board as a participant. The link carries the admin's choices: `?session=<id>&via=webrtc|relay&ui=advanced|basic`.
 3. **Collect** — everyone adds notes to **Good** and **Bad**. The admin can start a session timer.
 4. **Vote** — the admin starts voting. Every participant gets **3 votes** for Good/Bad notes; votes can be taken back. The voting timer ends voting automatically, or the admin ends it early.
 5. **Act** — when voting ends, notes are ranked by votes and the **Action** column unlocks for action items. "Copy summary" puts the whole retro on the clipboard as Markdown.
@@ -22,6 +22,16 @@ Scrum retrospectives in a single HTML file. No sign-up: the board lives in the a
 | Data path | Directly between browsers | Encrypted to Cloudflare, forwarded, not stored |
 
 Either way, the **admin's tab holds the board**: it validates every action (phases, vote limits, admin rights) and sends each participant their view. **Keep the admin tab open** for the duration of the retro. Reloading it resumes the retro; participants reconnect automatically.
+
+## Layouts
+
+| | Advanced | Basic |
+|---|---|---|
+| Look | Glass panels, animated background, particles, full-screen phase announcements | Flat, solid panels with the same colours and structure |
+| Effects | Blur, glow, confetti, continuous animations | None; only short fades |
+| For | Recent hardware | Older or weaker hardware, remote desktops |
+
+The admin picks the layout when creating the retro and it becomes the default for everyone who joins. Each person can still switch their own device with the ✦ button in the header.
 
 ## Deploying the Cloudflare relay
 
